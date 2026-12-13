@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="progress"></div>
 <header>
   <div class="wrap bar">
@@ -26,8 +27,9 @@
   <div class="hero">
     <div class="in">
       <p class="status">Open to entry-level roles</p>
-      <h1>Hi, I’m Poovarasan. I build full-stack web projects.</h1>
-      <p class="lead">I finished my B.Tech in AI and Data Science with a CGPA of 8.7. I build websites with React on the front end and Spring Boot or Node.js on the back end, and I like adding small AI features that help the user.</p>
+      <h1>Hi, I’m <span class="grad">Poovarasan</span>. I build full-stack web projects with AI.</h1>
+      <p class="type">I work with <b id="typed">React</b><i class="caret"></i></p>
+      <p class="lead">I finished my B.Tech in AI and Data Science with a CGPA of 8.7. I build websites with React on the front end and Spring Boot or Node.js on the back end, and I add AI features like document chatbots (RAG) and face detection to make them smarter.</p>
       <div class="actions">
         <a class="btn solid" href="https://mail.google.com/mail/?view=cm&fs=1&to=poovarasan200511@gmail.com&su=Job%20opportunity" target="_blank" rel="noopener">Email me</a>
         <button class="btn" id="dl" type="button">Download resume</button>
@@ -38,10 +40,15 @@
         <a href="https://leetcode.com/u/9MNDbuzE3g/" target="_blank" rel="noopener">LeetCode</a>
       </p>
     </div>
-    <figure class="photo in">
+    <div class="pwrap in">
+      <div class="tilt">
+        <i class="ring"></i>
+        <figure class="photo">
       <span aria-hidden="true">PM</span>
       <img src="photo.jpeg" alt="Poovarasan M" onerror="this.remove()">
     </figure>
+      </div>
+    </div>
   </div>
 
   <ul class="stats reveal">

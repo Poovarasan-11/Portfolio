@@ -1,3 +1,4 @@
+/* ===== Theme colours ===== */
 :root {
   --bg: #f4f7fb;
   --card: #fff;
@@ -22,6 +23,7 @@
   color-scheme: dark;
 }
 
+/* ===== Base ===== */
 * {
   box-sizing: border-box;
 }
@@ -88,6 +90,7 @@ a {
   z-index: 9;
 }
 
+/* ===== Header and navigation ===== */
 header {
   position: sticky;
   top: 0;
@@ -157,7 +160,7 @@ button:hover {
   border-color: var(--accent);
 }
 
-
+/* ===== Hero ===== */
 .hero {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -171,7 +174,7 @@ button:hover {
   animation: rise .9s cubic-bezier(.2,.7,.2,1) both;
 }
 
-.photo.in {
+.pwrap.in {
   animation-delay: .2s;
 }
 
@@ -233,16 +236,14 @@ button:hover {
 
 .photo {
   position: relative;
-  justify-self: center;
   width: 100%;
-  max-width: 340px;
   aspect-ratio: 4/5;
   margin: 0;
   border-radius: 999px 999px 24px 24px;
   overflow: hidden;
   background: var(--tint);
   border: 8px solid var(--card);
-  box-shadow: 0 0 0 10px var(--tint),24px 24px 0 var(--accent);
+  box-shadow: 0 34px 60px -30px #2849c799;
 }
 
 .photo img {
@@ -263,7 +264,45 @@ button:hover {
   color: var(--accent);
 }
 
+/* ===== Profile photo animation ===== */
+.pwrap {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 340px;
+  perspective: 900px;
+  animation: rise .9s cubic-bezier(.2,.7,.2,1) .2s both, float 6s ease-in-out 1.2s infinite;
+}
 
+.pwrap::before {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: conic-gradient(#2849c7, #6d3fc4, #8fa6ff, #2849c7);
+  filter: blur(34px);
+  opacity: .5;
+  animation: spin 9s linear infinite;
+  z-index: -1;
+}
+
+.tilt {
+  position: relative;
+  transition: transform .2s ease-out;
+}
+
+.pwrap .photo img {
+  transition: transform .8s;
+}
+
+.pwrap:hover .photo img {
+  transform: scale(1.06);
+}
+
+@keyframes float { 50% { translate: 0 -12px; } }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* ===== Scroll reveal ===== */
 .reveal {
   opacity: 0;
   transform: translateY(34px);
@@ -275,6 +314,7 @@ button:hover {
   transform: none;
 }
 
+/* ===== Stats ===== */
 .stats {
   display: grid;
   grid-template-columns: repeat(4,1fr);
@@ -293,6 +333,7 @@ button:hover {
   font: 800 2.4rem Sora,sans-serif;
 }
 
+/* ===== Projects ===== */
 section {
   padding: 3.5rem 0;
 }
@@ -379,6 +420,7 @@ section {
   transform: scale(1.07);
 }
 
+/* ===== Skills ===== */
 .kit {
   display: flex;
   flex-wrap: wrap;
@@ -398,6 +440,7 @@ section {
   transform: translateY(-6px);
 }
 
+/* ===== Experience and education ===== */
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -421,6 +464,7 @@ section {
   color: var(--muted);
 }
 
+/* ===== Quick questions ===== */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -434,7 +478,7 @@ section {
   min-height: 4rem;
 }
 
-
+/* ===== Contact ===== */
 .contact {
   background: linear-gradient(120deg,#2849c7,#6d3fc4);
   color: #fff;
@@ -504,14 +548,14 @@ section {
   color: #2849c7;
 }
 
-
+/* ===== Footer ===== */
 footer {
   padding: 2rem 0;
   color: var(--muted);
   text-align: center;
 }
 
-
+/* ===== Responsive ===== */
 @media (max-width:760px) {
   nav {
     order: 3;
@@ -527,10 +571,11 @@ footer {
     padding: 2.5rem 0;
     min-height: 0;
   }
-  .photo {
+  .pwrap {
     order: -1;
     max-width: 240px;
   }
+
   .show {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -544,7 +589,7 @@ footer {
   }
 }
 
-
+/* ===== Reduced motion ===== */
 @media (prefers-reduced-motion:reduce) {
   html {
     scroll-behavior: auto;
@@ -559,4 +604,124 @@ footer {
     opacity: 1;
     transform: none;
   }
+}
+
+
+/* ===== Extra animation ===== */
+@property --a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.ring {
+  position: absolute;
+  inset: -14px;
+  padding: 5px;
+  border-radius: 999px 999px 36px 36px;
+  background: conic-gradient(from var(--a), #2849c7, #6d3fc4, #8fa6ff, #3aa0ff, #2849c7);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ringspin 5s linear infinite;
+}
+
+@keyframes ringspin { to { --a: 360deg; } }
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, #ffffff55 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: shine 5s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine { 40%, 100% { transform: translateX(120%); } }
+
+.grad {
+  background: linear-gradient(90deg, #4f6df0, #9a5ff0, #3aa0ff, #4f6df0);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: flow 5s linear infinite;
+}
+
+@keyframes flow { to { background-position: 200% center; } }
+
+.type {
+  margin: 0 0 .8rem;
+  font: 600 1.2rem Sora, sans-serif;
+  color: var(--muted);
+}
+
+.type b { color: var(--accent); }
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: middle;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .16;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+:root[data-theme="dark"] .bg i { opacity: .3; }
+
+.bg i:nth-child(1) { width: 420px; height: 420px; background: #2849c7; top: -80px; left: -100px; }
+.bg i:nth-child(2) { width: 380px; height: 380px; background: #6d3fc4; right: -80px; top: 40%; animation-delay: -6s; }
+.bg i:nth-child(3) { width: 320px; height: 320px; background: #3aa0ff; left: 30%; bottom: -120px; animation-delay: -12s; }
+
+@keyframes drift { to { translate: 80px -60px; } }
+
+.stats,
+.contact {
+  background-size: 200% 100%;
+  animation: shift 8s ease-in-out infinite alternate;
+}
+
+@keyframes shift { to { background-position: 100% 0; } }
+
+h2 { position: relative; }
+
+h2::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 4px;
+  margin-top: .5rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #2849c7, #6d3fc4);
+  transition: width .8s .3s;
+}
+
+.seen h2::after,
+h2.seen::after { width: 56px; }
+
+.contact h2::after { margin-inline: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  h2::after { width: 56px; }
 }
