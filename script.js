@@ -1,4 +1,3 @@
-/* Light / dark theme */
 var root = document.documentElement, themeBtn = document.getElementById('theme');
 function setTheme(t) {
   root.dataset.theme = t;
@@ -11,7 +10,7 @@ themeBtn.addEventListener('click', function () {
   try { localStorage.setItem('theme', t); } catch (e) {}
 });
 
-/* Resume download */
+
 document.getElementById('dl').addEventListener('click', function () {
   var bytes = Uint8Array.from(atob(window.RESUME_B64), function (c) { return c.charCodeAt(0); });
   var a = document.createElement('a');
@@ -20,14 +19,13 @@ document.getElementById('dl').addEventListener('click', function () {
   document.body.appendChild(a); a.click(); a.remove();
 });
 
-/* Quick questions */
 document.querySelectorAll('[data-a]').forEach(function (b) {
   b.addEventListener('click', function () {
     document.getElementById('answer').textContent = b.dataset.a;
   });
 });
 
-/* Scroll progress bar */
+
 var bar = document.getElementById('progress');
 function onScroll() {
   var h = document.documentElement;
@@ -35,7 +33,6 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-/* Reveal on scroll + stat count-up */
 var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function count(el) {
   var n = parseFloat(el.dataset.n), d = el.dataset.d || el.dataset.c || 0, t0 = null;
@@ -57,7 +54,6 @@ var io = new IntersectionObserver(function (es) {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
-/* Active nav link */
 var links = document.querySelectorAll('nav a');
 var so = new IntersectionObserver(function (es) {
   es.forEach(function (e) {
