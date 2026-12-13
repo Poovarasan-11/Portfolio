@@ -21,10 +21,33 @@ document.getElementById('dl').addEventListener('click', function () {
 });
 
 /* Quick questions */
+var ans = document.getElementById('answer');
 document.querySelectorAll('[data-a]').forEach(function (b) {
-  b.addEventListener('click', function () {
-    document.getElementById('answer').textContent = b.dataset.a;
-  });
+  b.addEventListener('click', function () { ans.textContent = b.dataset.a; });
+});
+
+var QA = [
+  [/salary|ctc|notice|relocat|docker|aws|angular|typescript|php|c\+\+/, ''],
+  [/project/, 'Cognix AI, Food Ordering App, Movie Ticket Booking, Age and Gender Detection.'],
+  [/skill|stack|tech|language|java|react|spring|node|python|sql|mongo/, 'Java, JavaScript, Python, SQL, React, Spring Boot, Node.js, Express.js, MongoDB, MS SQL Server, Git.'],
+  [/experience|intern/, 'Web Development Intern, Vini Infotech Solutions (2024).'],
+  [/education|college|degree|cgpa|mark|hsc|sslc|school/, 'B.Tech AI & DS, P.S.R. Engineering College (2026), CGPA 8.7. HSC 88%, SSLC 81%.'],
+  [/hire|strength/, 'Full-stack projects, AI features like RAG, CGPA 8.7.'],
+  [/location|where|address|from/, 'Rajapalayam, Tamil Nadu.'],
+  [/contact|mail|phone|number|call/, 'poovarasan200511@gmail.com, +91 86673 07804.']
+];
+
+var box = document.createElement('input');
+box.placeholder = 'Type your question and press Enter';
+box.setAttribute('aria-label', 'Type your question');
+box.style.cssText = 'width:100%;margin-top:.6rem;font:inherit;padding:.4rem .9rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)';
+ans.before(box);
+
+box.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' || !box.value.trim()) return;
+  var q = box.value.toLowerCase();
+  var hit = QA.find(function (x) { return x[0].test(q); });
+  ans.textContent = (hit && hit[1]) || 'Please email me at poovarasan200511@gmail.com or call +91 86673 07804.';
 });
 
 /* Scroll progress bar */
